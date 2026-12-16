@@ -1,0 +1,126 @@
+/* A continuous sculptural visual language across the entire portfolio. */
+:root{--dim-cream:#f9f3eb;--dim-sand:#e9dbcb;--dim-copper:#ad8061;--dim-edge:#d5c2ae;--dim-espresso:#423026}
+body{overflow-x:clip}
+.dimension-heading{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.67fr);align-items:center;isolation:isolate;overflow:hidden;min-height:250px;padding:27px 26px 27px 39px;border:1px solid #dfd0c0;border-radius:17px;background:radial-gradient(ellipse at 86% 42%,#f8ebd9 0,#e6d4bf 48%,#f0e6d9 82%);box-shadow:inset 0 1px 0 #fffaf4,0 14px 30px -25px #573a29a0;margin-bottom:25px;gap:8px}
+.dimension-heading::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#f8f2eae8 1%,#f8f1e7a8 35%,transparent 72%);z-index:-1;pointer-events:none}
+.dimension-heading .dimension-copy{position:relative;z-index:2;min-width:0}
+.dimension-heading h2{font-size:clamp(2.05rem,4.35vw,3.85rem);line-height:1.03;font-weight:610;letter-spacing:-.067em;max-width:690px}
+.dimension-heading .dimension-copy>p{font-size:16px;color:#796758;line-height:1.6;max-width:410px;margin:14px 0 0}
+.dimension-stage{min-width:0;width:100%;height:232px;perspective:900px;display:grid;place-items:center;position:relative;isolation:isolate;pointer-events:auto;--mx:0deg;--my:0deg;--scroll-depth:0px}
+.dimension-shadow{position:absolute;bottom:9%;width:77%;height:22%;border-radius:50%;background:radial-gradient(ellipse,#78513755 0,transparent 70%);filter:blur(13px);transform:scale(.95);animation:dim-shadow 6s ease-in-out infinite;pointer-events:none}
+.dimension-object{position:relative;width:min(100%,260px);height:232px;display:grid;place-items:center;z-index:1;pointer-events:none;transform-style:preserve-3d;transform:translate3d(0,var(--scroll-depth),0) rotateX(var(--mx)) rotateY(var(--my));transition:transform .16s ease-out}
+.dimension-object>img{width:100%;height:100%;object-fit:contain;max-width:none;filter:drop-shadow(0 9px 8px #6c48242d);animation:dimension-float 5.6s ease-in-out infinite;transform-origin:center}
+#skills .dimension-object>img{animation-delay:-1.5s}#experience .dimension-object>img{animation-delay:-2.7s}#recognition .dimension-object>img{animation-delay:-.75s}#freelance .dimension-object>img{animation-delay:-3.5s}#contact .dimension-object>img{animation-delay:-2s}
+@keyframes dimension-float{0%,100%{translate:0 -4px;rotate:-1.1deg}50%{translate:0 7px;rotate:1.2deg}}
+@keyframes dim-shadow{0%,100%{opacity:.8;scale:1}50%{opacity:.45;scale:.91}}
+/* About is an individually constructed, layered ceramic identity piece. */
+.dimension-about{background:radial-gradient(ellipse at 80% 40%,#eee1d2,#d9c4ae 61%,#eee3d6 100%)}
+.bio-sculpture{width:236px;height:166px;transform:translate3d(0,var(--scroll-depth),0) rotateX(calc(15deg + var(--mx))) rotateY(calc(-19deg + var(--my)));transform-style:preserve-3d;animation:dimension-float 6s ease-in-out infinite;}
+.bio-plate{position:absolute;inset:8px 9px;border-radius:22px;box-shadow:4px 7px 9px #61452840}
+.bio-plate.backplate{background:linear-gradient(125deg,#aa7658,#632f1f 70%,#b38667);border:1px solid #b58c79;transform:translate3d(18px,18px,-28px)}
+.bio-plate.middleplate{background:linear-gradient(135deg,#f4dcb8b0,#a66f3fbb 60%,#f0cfa279);border:1px solid #c69c77;transform:translate3d(10px,10px,-12px);box-shadow:inset 1px 1px 5px #fff5e2,4px 5px 11px #68432231}
+.bio-plate.frontplate{display:flex;align-items:center;gap:20px;padding:19px;border:1px solid #fff9ee;background:linear-gradient(145deg,#fff9ee 0,#ece1d1 50%,#d2bba4);box-shadow:inset 1px 2px 2px #fffdf5,inset -3px -5px 6px #99715020,6px 7px 0 #98745a,5px 10px 15px #79604b52;transform:translateZ(10px)}
+.bio-logo{flex:none;width:65px;height:65px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#af835e,#5f3825);box-shadow:inset 1px 2px 3px #e2bd90,4px 5px 5px #82573946;color:#fff7e8;font-size:39px;font-weight:700;letter-spacing:-.12em;line-height:1;text-shadow:1px 2px 1px #593925}
+.bio-lines{display:grid;gap:12px;flex:1}.bio-lines i{height:8px;border-radius:8px;background:linear-gradient(90deg,#987353,#b99b7c);box-shadow:inset 0 1px 1px #e8cdb0,0 1px 1px #ffffff8a;width:100%}.bio-lines i:nth-child(2){width:75%}.bio-lines i:nth-child(3){width:87%}
+/* Touchable 3D surfaces. The pointer animation affects presentation, never content. */
+.depth-card{--dx:0deg;--dy:0deg;--lift:0px;position:relative;isolation:isolate;transform:perspective(1150px) translateY(var(--lift)) rotateX(var(--dx)) rotateY(var(--dy));transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;}
+.depth-card:focus-within{--dx:0deg!important;--dy:0deg!important;--lift:0px!important}
+.depth-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),#fff9eb44,transparent 62%);pointer-events:none;opacity:0;transition:opacity .3s;z-index:-1}
+.depth-card:hover::after{opacity:1}
+.depth-card:hover{box-shadow:0 17px 26px -21px #5b351ab0;border-color:#cbb397}
+.depth-card.dim-enter{opacity:0;transform:perspective(1050px) translate3d(0,19px,-16px) rotateX(6deg);transition:opacity .48s,transform .68s cubic-bezier(.2,.7,.2,1)}
+.depth-card.dim-enter.dim-in{opacity:1;transform:perspective(1150px) translateY(var(--lift)) rotateX(var(--dx)) rotateY(var(--dy));transition:opacity .45s,transform .25s ease-out,box-shadow .25s}
+.depth-card:focus-within,.motion-paused .depth-card.dim-enter{opacity:1!important;transform:none}
+.depth-card:focus-visible{outline:2px solid #a8744f;outline-offset:5px}
+.reveal-ready .depth-card.reveal{opacity:0;transform:perspective(1150px) translate3d(0,22px,-15px) rotateX(5deg);transition:opacity .55s,transform .68s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.reveal-ready .depth-card.reveal.seen{opacity:1;transform:perspective(1150px) translateY(var(--lift)) rotateX(var(--dx)) rotateY(var(--dy));transition:transform .25s ease-out,box-shadow .25s,opacity .4s}
+.reveal-ready .dimension-heading.reveal{transform:perspective(1100px) translate3d(0,20px,-20px) rotateX(5deg)}
+.reveal-ready .dimension-heading.reveal.seen{transform:none}
+.specialty-card.depth-card .sculpture{will-change:transform}
+.featured-grid{gap:22px}
+.featured{background:linear-gradient(140deg,#fffdf9,#f9f3eb);box-shadow:0 10px 28px -22px #522e1855;border-radius:16px}
+.feature-art{perspective:750px;transform-style:preserve-3d;min-height:260px}
+.daycraft .feature-art{background:radial-gradient(ellipse at 50% 35%,#f4e7d6,#c6a584 100%)}
+.workflow{transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-7deg);gap:10px}
+.flow-card{box-shadow:5px 7px 0 #ac8c70,8px 13px 15px #6d432c3b,inset 1px 1px 0 #fff6e9;border-radius:9px;transform:translateZ(7px);animation:flow-drift 5s ease-in-out infinite}
+.flow-card.core{transform:translateZ(22px);box-shadow:5px 7px 0 #412a1c,9px 15px 19px #59341d63,inset 1px 1px 1px #9f8b6d;animation-delay:-1.2s}
+.flow-card:last-child{animation-delay:-2.4s}
+@keyframes flow-drift{0%,100%{translate:0 -2px}50%{translate:0 4px}}
+.sentinel-art{background:linear-gradient(140deg,#eddbca,#bda083);padding:14px;overflow:hidden;min-height:260px;aspect-ratio:1.8}
+.sentinel-art img{position:relative;width:95%;height:auto;max-height:100%;aspect-ratio:16/9;inset:auto;object-fit:contain;object-position:center;border:6px solid #503b2e;background:#292825;border-radius:12px;box-shadow:5px 7px 0 #9d7656,9px 16px 18px #61452f60;transform:perspective(700px) rotateY(-8deg) rotateX(5deg);animation:screen-float 6s ease-in-out infinite}
+.sentinel-art .fallback-art{position:absolute;inset:0;display:grid;place-content:center;color:#4b3020}
+@keyframes screen-float{0%,100%{translate:0 -2px}50%{translate:0 5px}}
+.archive-grid{gap:14px}
+.archive-card{padding:22px 22px 20px;background:linear-gradient(135deg,#fffdf9,#f2e8dd);border:1px solid #e3d5c6;border-bottom:3px solid #d2bea8;border-radius:12px;box-shadow:0 7px 17px -15px #6645276b}
+.archive-card .category{display:inline-flex;align-items:center;gap:7px}
+.archive-card .category::before{content:"";width:11px;height:11px;background:linear-gradient(135deg,#efe0c8,#986c49);border:1px solid #a5876a;border-radius:3px;transform:rotate(-12deg) skewY(-8deg);box-shadow:2px 2px 0 #795138}
+.about-content{gap:36px;align-items:stretch}
+.about-content>div:first-child{padding:10px 0}
+.profile-facts{border:1px solid #dfd0be;border-radius:15px;background:linear-gradient(145deg,#fff9f0,#ecdfd1);padding:15px 21px;box-shadow:0 9px 0 -5px #c4ad94,0 21px 20px -19px #774b2c70;align-self:stretch}
+.profile-facts>div:last-child{border-bottom:none}
+.skill-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;border:0}
+.skill-card{grid-column:span 2;display:flex;flex-direction:column;gap:15px;min-height:174px;padding:21px;border:1px solid #e0d0bc;border-bottom:4px solid #c2a88c;border-radius:13px;background:linear-gradient(140deg,#fffaf2,#eee2d2);box-shadow:0 11px 21px -18px #55351f86}
+.skill-card:nth-child(n+4){grid-column:span 3}
+.skill-card h3{font-size:19px;letter-spacing:-.04em;display:flex;gap:12px;align-items:center}
+.skill-card h3::before{content:"";flex:none;width:25px;height:24px;border-radius:6px;background:linear-gradient(145deg,#f8ecdc,#c69c79 75%,#87583a);border:1px solid #bd997a;box-shadow:3px 3px 0 #a17a58,inset 1px 1px 2px #fff6e9;transform:rotate(-10deg) skewY(-6deg) translateZ(8px)}
+.skill-card:first-child h3::before{border-radius:50% / 28%;background:linear-gradient(90deg,#9c7251,#e9c7a2,#a87c56);border-bottom:3px solid #785032;box-shadow:0 4px 0 #ad8463,0 7px 0 #80583b}
+.skill-card:nth-child(2) h3::before{height:20px;transform:rotateY(-15deg);border:2px solid #91725b;background:linear-gradient(to bottom,#d4b997 4px,#f7e9d8 4px)}
+.skill-card:nth-child(3) h3::before{border-radius:7px 3px 7px 3px;background:linear-gradient(145deg,#cfab87,#83563b)}
+.skill-card:nth-child(4) h3::before{width:28px;height:20px;border-radius:14px 14px 10px 10px;background:radial-gradient(circle at 30% 25%,#fff9ef,#c1a990);border-color:#dfcfba}
+.skill-card:nth-child(5) h3::before{border-radius:3px;transform:rotate(25deg) skew(-10deg);background:linear-gradient(135deg,#d9b99a,#9d7252)}
+.skill-card .tags{font-size:13px;line-height:1.4;gap:7px}
+.skill-card .tags span{padding:5px 9px;background:#ffffff70;border:1px solid #d9c4ab;border-radius:6px;color:#5b4636}
+.skill-card .tags span+span::before{content:none}
+.experience{background:linear-gradient(145deg,#eee4d8,#e4d4c1)}
+.dimension-career{background:radial-gradient(ellipse at 80% 46%,#e7d4bd,#d0b496 90%);border-color:#ccb49a}
+.timeline{border-top:0;margin-left:7px;padding-left:26px;position:relative;display:grid;gap:14px}
+.timeline::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(#bba18a,#845d3e 65%,#bd9b78);box-shadow:2px 0 3px #744a2a3c}
+.timeline article{background:linear-gradient(135deg,#fff9ef,#f3e7d8);border:1px solid #d9c5ad;border-bottom:3px solid #c3aa8e;border-radius:12px;gap:21px;padding:21px 23px;box-shadow:0 13px 24px -23px #694a2f7d}
+.timeline article .time::before{content:"";position:absolute;left:-28px;top:24px;width:14px;height:14px;border:2px solid #f1e7d9;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e8c29c,#986a47 60%,#603f29);box-shadow:1px 1px 4px #785130}
+.recognition-feature{gap:17px}
+.award{background:linear-gradient(145deg,#fffdf9,#f3e8dc);border:1px solid #e2d4c5;border-bottom:3px solid #d1bda7;border-radius:14px;padding:14px;box-shadow:0 9px 24px -22px #67442880}
+.award-picture{border-radius:9px;border:4px solid #c4a789;box-shadow:3px 4px 0 #a2866d,5px 8px 11px -6px #614b36;transform:translateZ(5px)}
+.award>div:last-child{padding:20px 5px 4px}
+.credential-grid,.clients-grid{gap:14px}
+.credential,.client{padding:18px;border:1px solid #dfd1c2;border-bottom:3px solid #cdb69f;border-radius:12px;background:linear-gradient(130deg,#fffdf8,#f4e9dc);box-shadow:0 9px 24px -23px #68482e85}
+.credential-image{border:3px solid #ccb095;border-radius:6px;box-shadow:2px 3px 0 #9e7c5c}
+.client-mark{background:linear-gradient(140deg,#fef7e8,#d09f77 92%);border:1px solid #bd9572;border-radius:9px;box-shadow:3px 4px 0 #9b7657,inset 1px 1px 2px #fff5e1;transform:rotateY(-9deg) translateZ(7px);color:#573a27}
+.contact{background:radial-gradient(ellipse at 20% 15%,#5c412d,#37281f 60%,#21160f)}
+.contact-story{min-width:0}
+.contact-sculpture{height:230px;margin:0 auto 22px;max-width:330px;isolation:isolate;background:radial-gradient(ellipse at center,#c4966530,transparent 70%)}
+.contact-sculpture .dimension-object{width:min(100%,280px);height:230px}
+.contact-sculpture .dimension-shadow{background:radial-gradient(ellipse,#110a0677,transparent 70%);filter:blur(10px)}
+.contact-form{align-self:center;position:relative;box-shadow:0 9px 0 -4px #a8805f,0 25px 52px #170e0980,inset 0 1px 0 #fffdf5;border:1px solid #d8bd9f;transform:translateZ(0)}
+.contact-form:focus-within{box-shadow:0 9px 0 -4px #a8805f,0 25px 58px #130b0790,inset 0 1px 0 #fffdf5}
+.motion-paused .dimension-object>img,.motion-paused .dimension-shadow,.motion-paused .bio-sculpture,.motion-paused .flow-card,.motion-paused .sentinel-art img{animation-play-state:paused!important}
+.motion-paused .dimension-object,.motion-paused .depth-card,.motion-paused .reveal-ready .depth-card.reveal.seen{--dx:0deg!important;--dy:0deg!important;--lift:0px!important;--mx:0deg!important;--my:0deg!important;--scroll-depth:0px!important}
+@media(max-width:900px){
+ .dimension-heading{min-height:218px;grid-template-columns:minmax(0,1fr) minmax(180px,.62fr);padding-left:28px}
+ .dimension-stage,.dimension-object{height:197px}.dimension-object{max-width:225px}.bio-sculpture{height:140px;width:198px}.bio-plate.frontplate{padding:13px;gap:13px}.bio-logo{width:51px;height:51px;font-size:33px}
+ .skill-card{grid-column:span 3}.skill-card:last-child{grid-column:1/-1}
+ .contact-sculpture,.contact-sculpture .dimension-object{height:202px}
+}
+@media(max-width:720px){
+ .dimension-heading{grid-template-columns:minmax(0,1fr) minmax(105px,.52fr);min-height:155px;padding:21px 10px 21px 19px;border-radius:13px;margin-bottom:17px;gap:0}
+ .dimension-heading h2{font-size:clamp(1.8rem,6.5vw,2.45rem);letter-spacing:-.06em}
+ .dimension-heading .dimension-copy>p{font-size:13px;line-height:1.4;margin-top:9px}
+ .dimension-stage,.dimension-object{height:136px}
+ .dimension-object{width:min(100%,150px)}
+ .dimension-heading .dimension-shadow{bottom:14%}
+ .bio-sculpture{width:112px;height:86px;transform:translate3d(0,var(--scroll-depth),0) rotateX(calc(12deg + var(--mx))) rotateY(calc(-19deg + var(--my))) scale(.95)}
+ .bio-plate{inset:5px 7px;border-radius:11px}.bio-plate.backplate{transform:translate3d(7px,10px,-12px)}.bio-plate.middleplate{transform:translate3d(4px,5px,-6px)}.bio-plate.frontplate{padding:7px;gap:6px;box-shadow:3px 3px 0 #98745a,3px 6px 10px #79604b52}.bio-logo{width:26px;height:28px;border-radius:7px;font-size:20px}.bio-lines{gap:5px}.bio-lines i{height:4px}
+ .featured-grid{gap:15px}.feature-art,.sentinel-art{min-height:200px}.workflow{gap:7px}.flow-card{box-shadow:3px 4px 0 #ac8c70,4px 8px 12px #6d432c3b}.flow-card.core{box-shadow:3px 4px 0 #412a1c,6px 8px 12px #59341d63}
+ .archive-grid,.credential-grid,.clients-grid{grid-template-columns:1fr;gap:11px}
+ .archive-card{padding:18px 16px}
+ .about-content{gap:20px}.profile-facts{padding:12px 16px}
+ .skill-grid{grid-template-columns:1fr;gap:11px}.skill-card,.skill-card:nth-child(n+4),.skill-card:last-child{grid-column:auto;padding:17px;min-height:0;gap:10px}.skill-card h3{font-size:18px}.skill-card .tags span{padding:4px 7px}
+ .timeline{padding-left:20px;margin-left:5px;gap:11px}.timeline article{padding:17px 15px;grid-template-columns:1fr;gap:7px}.timeline article .time::before{left:-23px;top:20px}.timeline::before{left:3px}
+ .recognition-feature{grid-template-columns:1fr;gap:14px}.award{padding:10px}.award-picture{height:190px}.credential,.client{padding:15px}
+ .contact-story{display:flex;flex-direction:column}.contact-sculpture,.contact-sculpture .dimension-object{height:175px}.contact-sculpture .dimension-object{width:220px;max-width:100%}.contact-sculpture{margin-bottom:16px}
+ .contact-form{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .dimension-object,.depth-card,.bio-sculpture{transition:none!important}
+ .dimension-object>img,.dimension-shadow,.bio-sculpture,.flow-card,.sentinel-art img{animation:none!important}
+ .depth-card{--dx:0deg!important;--dy:0deg!important;--lift:0px!important}
+}
